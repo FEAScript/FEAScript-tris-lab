@@ -239,11 +239,6 @@ html[data-theme="dark"] .lab-tri .tri-feet {
   color: var(--muted);
 }
 
-.lab-card-body > p a {
-  color: var(--gold-ink);
-  text-decoration: underline;
-}
-
 .lab-list {
   margin: 1rem 0 1.6rem;
   display: flex;
@@ -319,12 +314,6 @@ html[data-theme="dark"] .lab-tri .tri-feet {
 /* ─────────────────────────────────────────────────────────────
    MEET TRI
    ───────────────────────────────────────────────────────────── */
-.hero-lede a {
-  color: var(--gold-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .lab-meet-stage {
   position: relative;
   display: flex;
@@ -412,11 +401,6 @@ html[data-theme="dark"] .lab-meet-badge .lab-tri .tri-feet {
   margin-top: 0.5rem;
 }
 
-.lab-role .desc a {
-  color: var(--gold-ink);
-  text-decoration: underline;
-}
-
 .lab-roles-title {
   color: var(--faint);
 }
@@ -437,11 +421,6 @@ html[data-theme="dark"] .lab-meet-badge .lab-tri .tri-feet {
 .lab-more p:not(.lab-kind) {
   flex: 1 1 24rem;
   color: var(--muted);
-}
-
-.lab-more a {
-  color: var(--gold-ink);
-  text-decoration: underline;
 }
 
 @media (min-width: 768px) {

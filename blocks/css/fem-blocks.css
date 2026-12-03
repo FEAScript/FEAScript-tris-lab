@@ -81,13 +81,19 @@ html.site body {
   color: var(--faint);
 }
 
-.fb-crumb a {
+/* Small links match the meta links of the website */
+.fb-crumb a,
+.fb-foot a {
   color: var(--muted);
-  text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
 }
 
-.fb-crumb a:hover {
-  color: var(--gold-ink);
+.fb-crumb a:hover,
+.fb-foot a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 .fb-title {
@@ -852,11 +858,6 @@ html[data-theme="dark"] .lab-tri .tri-feet {
   font-size: 0.8rem;
   color: var(--faint);
   border-top: 3px solid var(--outline);
-}
-
-.fb-foot a {
-  color: var(--muted);
-  text-decoration: underline dotted;
 }
 
 .fb-toast {
