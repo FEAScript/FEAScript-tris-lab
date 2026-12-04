@@ -7,6 +7,29 @@
  * ════════════════════════════════════════════════════════════════
  */
 
+/* Fonts, self-hosted (SIL Open Font License 1.1; licences in the fonts folder) */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("assets/fonts/roboto.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("assets/fonts/roboto-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jersey 10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/jersey-10.woff2") format("woff2");
+}
+
 /* The website's look, with a playful pixel accent */
 
 :root {

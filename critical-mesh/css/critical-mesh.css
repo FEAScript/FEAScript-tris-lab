@@ -7,6 +7,29 @@
  * ════════════════════════════════════════════════════════════════
  */
 
+/* Fonts, self-hosted (SIL Open Font License 1.1; licences in the fonts folder) */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../../assets/fonts/roboto.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../../assets/fonts/roboto-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Jersey 10";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../assets/fonts/jersey-10.woff2") format("woff2");
+}
+
 /* FEAScript website tokens (dark theme) + a small pixel UI kit */
 
 /* ─────────────────────────────────────────────────────────────
@@ -31,7 +54,7 @@
   --outline: #0e0e12;
   --font-body: "Roboto", system-ui, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
-  --font-pixel: "Silkscreen", "Roboto Mono", monospace;
+  --font-pixel: "Jersey 10", "Roboto Mono", monospace;
 }
 
 * {
@@ -128,7 +151,7 @@ button {
 
 .brand-game {
   font-family: var(--font-pixel);
-  font-size: 0.95rem;
+  font-size: 1.23rem;
   color: var(--gold-ink);
   letter-spacing: 0.04em;
 }
@@ -141,7 +164,7 @@ button {
 
 .chip {
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   padding: 0.25rem 0.55rem;
   border: 2px solid var(--outline);
   background: var(--bg-raised);
@@ -151,7 +174,7 @@ button {
 
 .icon-btn {
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.98rem;
   background: var(--bg-raised);
   border: 2px solid var(--outline);
   box-shadow: 2px 2px 0 var(--outline);
@@ -181,7 +204,7 @@ a.icon-btn {
 
 .px-btn {
   font-family: var(--font-pixel);
-  font-size: 0.95rem;
+  font-size: 1.23rem;
   letter-spacing: 0.03em;
   padding: 0.55rem 0.9rem;
   background: var(--gold);
@@ -352,7 +375,7 @@ kbd {
 .seg button {
   flex: 1;
   font-family: var(--font-pixel);
-  font-size: 0.8rem;
+  font-size: 1.04rem;
   padding: 0.45rem 0.3rem;
   background: #2f2f35;
   color: var(--muted);
@@ -372,7 +395,7 @@ kbd {
 
 .seg-label {
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   color: var(--muted);
   text-align: left;
   margin-bottom: -0.35rem;
@@ -481,13 +504,13 @@ kbd {
 
 .chapter .num {
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.98rem;
   color: var(--muted);
 }
 
 .chapter .name {
   font-family: var(--font-pixel);
-  font-size: 1.15rem;
+  font-size: 1.49rem;
   color: var(--cream);
 }
 
@@ -526,7 +549,7 @@ kbd {
   bottom: 0.9rem;
   right: 0.9rem;
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.98rem;
   color: var(--ink);
 }
 
@@ -569,14 +592,14 @@ kbd {
 .story-chapter .kicker {
   font-family: var(--font-pixel);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 1.17rem;
   letter-spacing: 0.1em;
 }
 
 .story-chapter h2 {
   font-family: var(--font-pixel);
   color: var(--cream);
-  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-size: clamp(2.34rem, 6.5vw, 4.16rem);
   text-shadow: 4px 4px 0 var(--outline);
   margin-top: 0.4rem;
 }
@@ -610,7 +633,7 @@ kbd {
 
 .dialog .who {
   font-family: var(--font-pixel);
-  font-size: 0.8rem;
+  font-size: 1.04rem;
   color: var(--gold-ink);
   text-align: center;
 }
@@ -648,7 +671,7 @@ kbd {
   right: 1rem;
   bottom: 0.55rem;
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.91rem;
   color: var(--faint);
   animation: blink 1s steps(2) infinite;
 }
@@ -695,7 +718,7 @@ kbd {
 
 .stage-head .lvl {
   font-family: var(--font-pixel);
-  font-size: 1.2rem;
+  font-size: 1.56rem;
   color: var(--cream);
 }
 
@@ -736,8 +759,8 @@ kbd {
   top: 42%;
   transform: translate(-50%, -50%) scale(1);
   font-family: var(--font-pixel);
-  font-weight: 700;
-  font-size: clamp(1.4rem, 4.6vw, 3.4rem);
+  font-weight: 400;
+  font-size: clamp(1.82rem, 5.98vw, 4.42rem);
   color: var(--cream);
   text-shadow:
     4px 4px 0 var(--outline),
@@ -883,7 +906,7 @@ kbd {
 
 .hud h3 {
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.98rem;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0.06em;
@@ -1046,7 +1069,7 @@ kbd {
   cursor: pointer;
   text-align: left;
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.91rem;
   color: var(--ink);
   line-height: 1.15;
 }
@@ -1171,7 +1194,7 @@ kbd {
 
 .modal-card h2 {
   font-family: var(--font-pixel);
-  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  font-size: clamp(2.08rem, 7.8vw, 3.12rem);
   text-shadow: 3px 3px 0 var(--outline);
   margin-bottom: 0.4rem;
 }
@@ -1347,7 +1370,7 @@ table.scores th {
   font-family: var(--font-pixel);
   font-weight: 400;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   text-align: left;
   border-bottom: 2px solid var(--outline);
   padding: 0.25rem 0.3rem;
@@ -1365,7 +1388,7 @@ table.scores tr.me td {
 
 .initials {
   font-family: var(--font-pixel);
-  font-size: 1.6rem;
+  font-size: 2.08rem;
   width: 6.5ch;
   text-align: center;
   text-transform: uppercase;
@@ -1459,7 +1482,7 @@ table.scores tr.me td {
 
 .dialog .text.news {
   font-family: var(--font-pixel);
-  font-size: 1.05rem;
+  font-size: 1.37rem;
   color: var(--cream);
   letter-spacing: 0.02em;
 }
@@ -1480,7 +1503,7 @@ table.scores tr.me td {
 
 .chapter .done-tag {
   font-family: var(--font-pixel);
-  font-size: 0.75rem;
+  font-size: 0.98rem;
   color: var(--structure);
   min-height: 21px;
 }
@@ -1488,7 +1511,7 @@ table.scores tr.me td {
 .phys-tag {
   display: inline-block;
   font-family: var(--font-pixel);
-  font-size: 0.8rem;
+  font-size: 1.04rem;
   padding: 0.2rem 0.5rem;
   border: 2px solid var(--outline);
   background: var(--phys);
@@ -1518,7 +1541,7 @@ table.scores tr.me td {
   align-items: center;
   margin-bottom: 0.6rem;
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   color: var(--muted);
 }
 
@@ -1540,7 +1563,7 @@ details.eq-panel summary {
   justify-content: space-between;
   cursor: pointer;
   font-family: var(--font-pixel);
-  font-size: 0.7rem;
+  font-size: 0.91rem;
   color: var(--muted);
   letter-spacing: 0.06em;
   list-style: none;
@@ -1604,7 +1627,7 @@ details.eq-panel summary .eq-more {
 
 .eq-more {
   font-family: var(--font-pixel);
-  font-size: 0.68rem;
+  font-size: 0.88rem;
   padding: 0.15rem 0.4rem;
   background: #2a2a30;
   color: var(--cream);
@@ -1763,7 +1786,7 @@ details.eq-panel summary .eq-more {
 .eq-edges i {
   font-style: normal;
   font-family: var(--font-pixel);
-  font-size: 0.62rem;
+  font-size: 0.81rem;
   color: var(--faint);
 }
 
@@ -1871,7 +1894,7 @@ details.eq-panel summary .eq-more {
 
 .note-toast small {
   font-family: var(--font-pixel);
-  font-size: 0.65rem;
+  font-size: 0.85rem;
   color: var(--phys, var(--gold));
   letter-spacing: 0.05em;
 }
@@ -1879,7 +1902,7 @@ details.eq-panel summary .eq-more {
 .note-toast b {
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: 0.95rem;
+  font-size: 1.23rem;
   color: var(--ink-strong);
 }
 
@@ -1933,7 +1956,7 @@ details.eq-panel summary .eq-more {
   gap: 0.5rem;
   padding: 0.35rem 0.5rem;
   font-family: var(--font-pixel);
-  font-size: 0.72rem;
+  font-size: 0.94rem;
   text-align: left;
   color: var(--ink);
   background: #1c1c20;
@@ -1972,7 +1995,7 @@ details.eq-panel summary .eq-more {
   margin: 0.5rem 0 0.2rem;
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: 1.15rem;
+  font-size: 1.49rem;
   color: var(--ink-strong);
 }
 
@@ -2003,7 +2026,7 @@ details.eq-panel summary .eq-more {
   margin-bottom: 0.2rem;
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: 0.66rem;
+  font-size: 0.86rem;
   color: var(--phys, var(--gold));
   letter-spacing: 0.06em;
 }
@@ -2226,7 +2249,7 @@ details.eq-panel summary .eq-more {
   }
 
   .icon-btn {
-    font-size: 0.68rem;
+    font-size: 0.88rem;
     padding: 0.2rem 0.45rem;
     white-space: nowrap;
   }
@@ -2247,7 +2270,7 @@ details.eq-panel summary .eq-more {
   }
 
   .stage-head .lvl {
-    font-size: 0.95rem;
+    font-size: 1.23rem;
   }
 
   .stage-head .objective {
