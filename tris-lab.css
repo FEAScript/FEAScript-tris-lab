@@ -410,6 +410,23 @@ html[data-theme="dark"] .lab-meet-badge .lab-tri .tri-feet {
   border-top-color: #fff;
 }
 
+/* Christmas 2026: a second bubble under Tri, its tail pointing up; remove in January */
+.lab-bubble-below::before {
+  top: auto;
+  bottom: 100%;
+  border-width: 0 14px 16px;
+  border-top-color: transparent;
+  border-bottom-color: var(--outline);
+}
+
+.lab-bubble-below::after {
+  top: auto;
+  bottom: calc(100% - 1px);
+  border-width: 0 10px 11px;
+  border-top-color: transparent;
+  border-bottom-color: #fff;
+}
+
 .lab-roles {
   justify-content: center;
   gap: 1.75rem;
