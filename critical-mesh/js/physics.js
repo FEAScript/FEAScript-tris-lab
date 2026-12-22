@@ -31,6 +31,9 @@ async function loadFEAScript() {
   return false;
 }
 
+// Where each node of quad9Weights sits in a 9-node quadrilateral in Gmsh's order
+const GMSH_TO_QUAD9 = [0, 6, 8, 2, 3, 7, 5, 1, 4];
+
 // lusolve may return a nested vector [[v0], [v1], ...]
 const flatten = (vec) => Array.from(vec, (v) => (Array.isArray(v) ? v[0] : v));
 
@@ -134,8 +137,14 @@ const Physics = {
     const X = parsedMesh.nodesXCoordinates;
     const Y = parsedMesh.nodesYCoordinates;
     // Every grid point outside the pipe gets the 9 shape-function weights of the element that holds it,
-    // so the picture is the FEM field itself. Gmsh node order, 1-based, read before solve() reorders it
-    const elements = parsedMesh.nodalNumbering.quadElements.map((el) => el.map((n) => n - 1));
+    // so the picture is the FEM field itself. Node numbers of the file, read before solve() reorders them.
+    // From FEAScript 0.5.0 the elements are in elementBlocks, 0-based, in Gmsh's order (corners, edge
+    // midpoints, centre); quad9Weights takes the order of nodalNumbering.quadElements, which 0.5.0
+    // still gives but with a warning, and which 0.4 has alone
+    const block = parsedMesh.elementBlocks?.find((b) => b.type === "quadrilateral" && b.order === "quadratic");
+    const elements = block
+      ? Array.from(block.connectivity, (el) => GMSH_TO_QUAD9.map((k) => el[k]))
+      : parsedMesh.nodalNumbering.quadElements.map((el) => el.map((n) => n - 1));
     const boxes = elements.map((el) => {
       const xs = el.map((n) => X[n]);
       const ys = el.map((n) => Y[n]);
