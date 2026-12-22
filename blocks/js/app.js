@@ -616,6 +616,8 @@ function makeWorkspace() {
     move: { scrollbars: true, drag: true, wheel: true },
     trashcan: true,
     sounds: false,
+    // The zoom and trash can pictures. Without this, Blockly asks an old demo server, which answers 404
+    media: "https://cdn.jsdelivr.net/npm/blockly@12.3.1/media/",
   });
   workspace.addChangeListener((e) => {
     if (e.type === Blockly.Events.SELECTED) {

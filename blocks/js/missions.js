@@ -98,7 +98,7 @@ const MISSIONS = [
   {
     id: "highway",
     title: "Heat highway",
-    text: "Stove at the bottom, wind on top. My thermometer near the top edge reads only about 24 °C. The plate is made of a bad conductor (k = 1), so the wind wins. Pick a better material!",
+    text: "Stove at the bottom, wind on top. My thermometer near the top edge reads only about 28 °C. The plate is made of a bad conductor (k = 1), so the wind wins. Pick a better material!",
     goal: "Make the thermometer near the top (y ≥ 1.5 m) read more than <b>90 °C</b>.",
     hint: "Try different materials from <i>Material</i>. Which ones are heat highways? Steel isn't quite enough...",
     start: () =>
