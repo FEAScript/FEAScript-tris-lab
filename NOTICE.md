@@ -1,7 +1,7 @@
 # NOTICE
 
 Tri's Lab by FEAScript
-Copyright (c) 2026 FEAScript
+Copyright (c) 2026-2027 FEAScript
 
 Tri's Lab uses the following third-party software. The fonts are included in this repository; the libraries are loaded at runtime and not included.
 

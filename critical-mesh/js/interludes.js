@@ -3,7 +3,7 @@
  *  Critical Mesh · Tri's Lab by FEAScript
  *  Finite Element Simulation in JavaScript
  *  https://lab.feascript.com
- *  MIT License © 2026 FEAScript
+ *  MIT License © 2026–2027 FEAScript
  * ════════════════════════════════════════════════════════════════
  */
 "use strict";

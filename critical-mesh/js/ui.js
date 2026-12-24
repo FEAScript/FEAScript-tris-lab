@@ -3,7 +3,7 @@
  *  Critical Mesh · Tri's Lab by FEAScript
  *  Finite Element Simulation in JavaScript
  *  https://lab.feascript.com
- *  MIT License © 2026 FEAScript
+ *  MIT License © 2026–2027 FEAScript
  * ════════════════════════════════════════════════════════════════
  */
 "use strict";
@@ -772,7 +772,7 @@ function playEnding() {
          A heat-conduction game powered by FEAScript<br />
          Physics: <b>FEAScript</b> ${FEA.printVersion}, finite element simulation in JavaScript<br />
          Heat conduction · beam bending · front propagation · creeping flow<br />
-         © 2026 FEAScript<br />
+         © 2026–2027 FEAScript<br />
          −∇·(k ∇T) = Q
        </div>
        <div class="modal-actions">
