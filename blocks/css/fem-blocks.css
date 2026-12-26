@@ -521,6 +521,10 @@ html[data-theme="dark"] .lab-tri .tri-feet {
   overflow: hidden;
 }
 
+.fb-won {
+  display: none;
+}
+
 .fb-canvas-wrap.win {
   animation: win 1.2s steps(6);
 }
@@ -1082,9 +1086,30 @@ html[data-theme="dark"] .lab-tri .tri-feet {
 /* ─────────────────────────────────────────────────────────────
    NARROW SCREENS
    ───────────────────────────────────────────────────────────── */
+/* Scrolling to the picture stops just below the top bar, which is lower than the website's */
+html.site {
+  scroll-padding-top: calc(var(--top-h) + 0.5rem);
+}
+
 @media (max-width: 1000px) {
   .fb-bench {
     grid-template-columns: 1fr;
+  }
+
+  .fb-won:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .fb-won b {
+    flex: 1 1 auto;
+    font-family: var(--font-pixel);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink-strong);
   }
 
   .fb-ws-wrap {
@@ -1108,6 +1133,7 @@ html[data-theme="dark"] .lab-tri .tri-feet {
 
 @media (max-width: 640px) {
   .fb-crumb,
+  .fb-wide,
   #btnOpen,
   #btnSave {
     display: none;
@@ -1311,6 +1337,10 @@ html[data-theme="dark"] .lab-tri .tri-feet {
 @media (orientation: landscape) and (max-height: 540px) {
   :root {
     --top-h: 2.8rem;
+  }
+
+  html.site {
+    scroll-padding-top: 0.5rem;
   }
 
   .fb-top {

@@ -40,6 +40,12 @@ const Lab = {
     requestAnimationFrame(() => fitCanvas($("lab"), $("labWrap")));
   },
 
+  // Phones: the buttons sit below the picture, so bring it back on screen when something starts to move.
+  // A jump, not a smooth scroll: the panel and the message change right after, and browsers then drop a smooth scroll
+  showCanvas() {
+    if ($("labWrap").getBoundingClientRect().top < 0) $("labWrap").scrollIntoView({ block: "start", behavior: "instant" });
+  },
+
   finish(result) {
     this.current = null;
     const done = this.onDone;
@@ -119,7 +125,7 @@ const Gantry = {
     $("labObjective").innerHTML = `Place up to two props, then carry the spool across · max sag <b>${Math.round(this.limit * 100)} cm</b>`;
     $("labPhysicsNote").innerHTML =
       `d²/dx²(EI(x) d²w/dx²) = q(x) + F δ(x − x<sub>you</sub>) · clamped at the wall, pinned at the props · EI = ${this.EIsound}, ${this.EIrust} on the corroded span · self-weight ${this.selfWeight} N/m · load ${this.force} N · 16 cubic Hermite elements, 17 load cases per check.`;
-    labMessage("Get the spool to the east store. If the catwalk sags more than <b>4 cm</b> anywhere, you fall in. Click under the catwalk to place up to two props (not on the rusty span), press <b>SIMULATE</b> to check every step of the walk, then <b>WALK</b>.");
+    labMessage("Get the spool to the east store. If the catwalk sags more than <b>4 cm</b> anywhere, you fall in. " + (TOUCH ? "Tap" : "Click") + " under the catwalk to place up to two props (not on the rusty span), press <b>SIMULATE</b> to check every step of the walk, then <b>WALK</b>.");
     this.panel();
   },
 
@@ -138,7 +144,7 @@ const Gantry = {
            : `<button class="px-btn cool" data-act="walk" ${this.phase !== "setup" ? "disabled" : ""}>WALK ▶</button>`}
          <button class="px-btn dark" data-act="clear" ${this.phase !== "setup" || !this.props.length ? "disabled" : ""}>CLEAR PROPS</button>
        </div>
-       <div class="tool-help"><b>WALK</b> crosses by itself. Or walk yourself with <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd>. The catwalk bends under you exactly as FEAScript says it does.</div>`,
+       <div class="tool-help"><b>WALK</b> crosses by itself. ${TOUCH ? "" : "Or walk yourself with <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd>. "}The catwalk bends under you exactly as FEAScript says it does.</div>`,
       { sim: () => this.simulate(), walk: () => this.beginWalk(true), back: () => this.stopWalk(), clear: () => this.setProps([]) },
     );
   },
@@ -234,7 +240,8 @@ const Gantry = {
     this.phase = "walking";
     this.engX = 0.05;
     this.walks++;
-    labMessage(`Walking. If the catwalk sags more than <b>${Math.round(this.limit * 100)} cm</b> anywhere, you fall in. <kbd>←</kbd> <kbd>→</kbd> to step, <b>BACK</b> or <kbd>Esc</kbd> to change the props.`);
+    Lab.showCanvas();
+    labMessage(`Walking. If the catwalk sags more than <b>${Math.round(this.limit * 100)} cm</b> anywhere, you fall in. ${TOUCH ? "<b>BACK</b>" : "<kbd>←</kbd> <kbd>→</kbd> to step, <b>BACK</b> or <kbd>Esc</kbd>"} to change the props.`);
     this.panel();
   },
 
@@ -245,7 +252,7 @@ const Gantry = {
     this.engX = 0.05;
     this.auto = false;
     this.walks--;
-    labMessage("Back at the wall. Move the props (click under the catwalk), then <b>WALK</b> again.");
+    labMessage(`Back at the wall. Move the props (${TOUCH ? "tap" : "click"} under the catwalk), then <b>WALK</b> again.`);
     this.panel();
   },
 
@@ -335,7 +342,7 @@ const Gantry = {
         this.engX = 0.05;
         this.walkT = 0;
         this.panel();
-        labMessage("Dried off? Move the props (click under the catwalk), <b>SIMULATE</b> for free, then <b>WALK</b> or <kbd>→</kbd> to try again.");
+        labMessage(`Dried off? Move the props (${TOUCH ? "tap" : "click"} under the catwalk), <b>SIMULATE</b> for free, then <b>WALK</b>${TOUCH ? "" : " or <kbd>→</kbd>"} to try again.`);
       }
     } else if (this.phase === "done") shape = this.shapeAt(this.L);
     if (!shape) shape = this.rest;
@@ -455,7 +462,7 @@ const Gantry = {
       if (epy < 96) g.drawImage(sprite("engCarry", false), epx - 4, epy - 13);
       else if (Math.random() < 0.5) burst(epx, 93, 3, ["#a8d8ff", "#fdfaf2", "#5aa2ec"], 1.2, -1.5);
     } else {
-      const frame = this.phase === "walking" && (KEYS.has("arrowright") || KEYS.has("d") || KEYS.has("arrowleft") || KEYS.has("a"))
+      const frame = this.phase === "walking" && (this.auto || KEYS.has("arrowright") || KEYS.has("d") || KEYS.has("arrowleft") || KEYS.has("a"))
         ? (Math.floor(this.walkT * 8) % 2 ? "engCarry1" : "engCarry")
         : "engCarry";
       g.drawImage(sprite(frame, KEYS.has("arrowleft") || KEYS.has("a")), epx - 4, epy - 13);
@@ -496,7 +503,7 @@ const Pour = {
     $("labObjective").innerHTML = "Chill mould walls so the <b>riser</b> is the last part to freeze";
     $("labPhysicsNote").innerHTML =
       "|∇φ| = 1 with φ = 0 on chilled walls and zero gradient elsewhere. φ(x, y) is the freezing time; the maximum of φ is where porosity collects. 16 × 8 quadratic elements.";
-    labMessage("Toggle which mould walls are <b>chilled</b> (click the buttons or the walls). Then <b>SIMULATE</b> (3 left) or <b>CAST</b> for real.");
+    labMessage("Toggle which mould walls are <b>chilled</b> (" + (TOUCH ? "tap" : "click") + " the buttons or the walls). Then <b>SIMULATE</b> (3 left) or <b>CAST</b> for real.");
     this.panel();
   },
 
@@ -546,6 +553,7 @@ const Pour = {
       return;
     }
     if (!final) this.sims--;
+    Lab.showCanvas();
     labMessage(final ? "Casting... the front moves in from the chilled walls." : "MESH: SOLVING THE EIKONAL EQUATION...", final ? "ella" : "mesh");
     this.final = final;
     this.anim = { t0: performance.now() + 60, pending: true };
@@ -783,6 +791,7 @@ const Pump = {
       return;
     }
     this.attempts--;
+    Lab.showCanvas();
     labMessage("MESH: SOLVING STOKES FLOW...", "mesh");
     this.panel();
     setTimeout(() => {

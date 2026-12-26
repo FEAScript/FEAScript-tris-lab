@@ -99,7 +99,7 @@ const Tri = {
   },
   start() {
     this.draw();
-    $("mascot").title = "Click me!";
+    $("mascot").title = TOUCH ? "Tap me!" : "Click me!";
     $("mascot").addEventListener("click", () => {
       toast(TRI_JOKES[this.joke++ % TRI_JOKES.length]);
       this.set(this.joke % 3 ? "happy" : "think", 2200);
@@ -217,6 +217,12 @@ function renderMissionText() {
   $("btnHint").textContent = showingHint ? "◀ Back" : "💡 Hint";
 }
 
+// From the mission card or from the line above the picture; on a phone the new mission's text is further up
+function nextMission() {
+  openMission(mission + 1);
+  if ($("missionTitle").getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function openMission(i, { fresh = false, saveCurrent = true } = {}) {
   // Not on the first open: the workspace is still empty, and saving it would wipe the mission's blocks
   if (workspace && saveCurrent) saveWorkspace();
@@ -230,6 +236,7 @@ function openMission(i, { fresh = false, saveCurrent = true } = {}) {
   const saved = !fresh && store.saved[m.id];
   loadWorkspace(saved?.blocks?.blocks?.length ? saved : m.start(), { fresh: !saved?.blocks?.blocks?.length });
   lastRes = null;
+  $("won").hidden = true;
   Results.clear();
   $("femExplain").innerHTML = femExplainHtml(null);
   renderMissionList();
@@ -362,7 +369,7 @@ function highlightTerm() {
   const info = selectedType && BLOCK_INFO[selectedType];
   const box = $("blockExplain");
   if (!info) {
-    box.innerHTML = `<p class="fb-pane-note">👆 Click any block to see what it means in the math.</p>`;
+    box.innerHTML = `<p class="fb-pane-note">👆 ${TOUCH ? "Tap" : "Click"} any block to see what it means in the math.</p>`;
     box.style.removeProperty("--bc");
     return;
   }
@@ -490,15 +497,23 @@ async function run() {
   Results.target = MISSIONS[mission].target || null;
   selectTab("picture");
   Results.show(lastRes);
-  // Stacked layouts (phones) keep the picture below the blocks: bring it into view
-  const pic = $("canvasWrap").getBoundingClientRect();
-  if (pic.top >= window.innerHeight || pic.bottom <= 0) $("canvasWrap").scrollIntoView({ block: "nearest", behavior: "smooth" });
   $("femExplain").innerHTML = femExplainHtml(lastRes);
   drawFemMinis(lastRes);
   checkMission(lastRes, problems);
+  showPicture();
+}
+
+// Stacked layouts (phones) keep the picture below the blocks: bring it into view. Called after checkMission,
+// because a longer mission text moves the page. A jump, not a smooth scroll, which browsers drop when the page changes
+function showPicture() {
+  const card = document.querySelector(".fb-results");
+  if (card.getBoundingClientRect().top < document.querySelector(".fb-ws-wrap").getBoundingClientRect().bottom) return;
+  const pic = $("canvasWrap").getBoundingClientRect();
+  if (!$("won").hidden || pic.top < 0 || pic.bottom > window.innerHeight) card.scrollIntoView({ block: "start", behavior: "instant" });
 }
 
 function checkMission(res, problems) {
+  $("won").hidden = true;
   const m = MISSIONS[mission];
   const before = probeHistory.length ? probeHistory[probeHistory.length - 1] : null;
   if (res.probes.length) probeHistory.push({ v: res.probes[0].v, elements: res.elements });
@@ -517,7 +532,9 @@ function checkMission(res, problems) {
         ? `<span>✓ Done!</span> <button class="fb-btn small" type="button" id="btnNext">Next mission ▶</button>`
         : `<span>✓ Done!</span>`;
     $("missionGoal").classList.add("done");
-    $("btnNext")?.addEventListener("click", () => openMission(mission + 1));
+    $("btnNext")?.addEventListener("click", nextMission);
+    $("won").hidden = false;
+    $("wonNext").hidden = mission >= MISSIONS.length - 1;
     Tri.set("happy", 6000);
     Sound.play("win");
     $("canvasWrap").classList.remove("win");
@@ -531,7 +548,7 @@ function checkMission(res, problems) {
   if (!spec_hasShow(res.spec)) toast("Solved! Tip: add a <b>SHOW</b> block at the end, so the picture is part of your program.");
   else if (warn) toast(`Solved, but: ${warn.text}`);
   else if (m.check) toast("Solved! Not quite the goal yet. Read the goal again, or try the 💡 Hint.");
-  else toast("Solved! Hover over the picture to read the values.");
+  else toast(`Solved! ${TOUCH ? "Tap" : "Hover over"} the picture to read the values.`);
   Tri.set(m.check ? "think" : "happy", 2500);
 }
 
@@ -669,6 +686,8 @@ async function boot() {
     renderMissionText();
     Tri.set(showingHint ? "think" : "idle", 3000);
   });
+  $("wonNext").addEventListener("click", nextMission);
+  $("wonWhy").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   $("btnReset").addEventListener("click", async () => {
     if (await ask("Put the starting blocks of this mission back? Your changes to it will be lost.", { ok: "↺ Start over" }))
       openMission(mission, { fresh: true });

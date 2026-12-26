@@ -18,6 +18,10 @@
 // change the game; bump it on purpose and replay the shifts and interludes
 const FEASCRIPT_VERSION = "0.4.0";
 
+// Phones and tablets have no keyboard and no mouse: the texts say "tap" there and leave the keys out
+const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+document.documentElement.classList.toggle("touch", TOUCH);
+
 // FEAScript builds (documented CDN URLs); the first one that loads wins
 const FEASCRIPT_URLS = [
   `https://cdn.jsdelivr.net/npm/feascript@${FEASCRIPT_VERSION}/dist/feascript.esm.js`,

@@ -275,6 +275,25 @@ kbd {
   color: var(--muted);
 }
 
+/* On a button the key takes the button's text color, so it stays readable on every background */
+.px-btn kbd {
+  border-color: currentColor;
+  color: inherit;
+  opacity: 0.65;
+}
+
+/* Touch screens (html.touch, set in config.js): no keys on the buttons */
+.touch button kbd,
+.touch .keys-only,
+html:not(.touch) .touch-only {
+  display: none;
+}
+
+/* The top bar is about this high: keep the picture clear of it when the page scrolls to it */
+.board-wrap {
+  scroll-margin-top: 6rem;
+}
+
 /* ─────────────────────────────────────────────────────────────
    SCREENS
    ───────────────────────────────────────────────────────────── */

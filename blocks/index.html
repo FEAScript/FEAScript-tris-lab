@@ -133,14 +133,15 @@
       <button id="mascot" type="button" aria-label="Tri: click for a joke"></button>
       <div class="fb-bubble">
         <div class="fb-bubble-head">
-          <span class="fb-kicker" id="missionKicker">MISSION 1</span>
+          <span class="fb-kicker" id="missionKicker">MISSION 1 OF 9</span>
           <h1 id="missionTitle">Hello, heat!</h1>
         </div>
-        <p id="missionText"></p>
-        <p class="fb-goal" id="missionGoal"></p>
+        <!-- The first mission, copied from missions.js, so the page does not jump when app.js fills this in -->
+        <p id="missionText">Hi, I'm <b>Tri</b>, and I solve physics with FEAScript! (I'm a triangle, <i>not</i> a tortilla chip. Please don't dip me in salsa.) Here's a metal bar, 1 m long. Let's dip its left end in boiling water (100 °C) and its right end in ice (0 °C). How warm is the middle?</p>
+        <p class="fb-goal" id="missionGoal"><span>Goal</span> Snap the two orange <b>keep the edge at</b> blocks into the simulation, one for each end, and press <b>Run</b>.</p>
       </div>
       <div class="fb-mission-side">
-        <div class="fb-missions" id="missionList" role="tablist" aria-label="Missions"></div>
+        <div class="fb-missions" id="missionList" role="tablist" aria-label="Missions"><button type="button" class="fb-mchip on">1</button><button type="button" class="fb-mchip">2</button><button type="button" class="fb-mchip">3</button><button type="button" class="fb-mchip">4</button><button type="button" class="fb-mchip">5</button><button type="button" class="fb-mchip">6</button><button type="button" class="fb-mchip">7</button><button type="button" class="fb-mchip">8</button><button type="button" class="fb-mchip">9</button><button type="button" class="fb-mchip">10</button></div>
         <div class="fb-mission-actions">
           <button class="fb-btn ghost small" id="btnHint" type="button">💡 Hint</button>
           <button class="fb-btn ghost small" id="btnReset" type="button" title="Put the starting blocks back">↺ Start over</button>
@@ -166,6 +167,12 @@
             <button class="fb-tab" type="button" data-tab="fem" role="tab">The math</button>
           </div>
           <div class="fb-pane on" data-pane="picture">
+            <!-- Narrow screens: the mission card is far above the picture, so say it here too -->
+            <div class="fb-won" id="won" hidden>
+              <b>✓ Mission complete!</b>
+              <button class="fb-btn ghost small" id="wonWhy" type="button">What happened?</button>
+              <button class="fb-btn small" id="wonNext" type="button">Next mission ▶</button>
+            </div>
             <div class="fb-canvas-wrap" id="canvasWrap">
               <canvas id="result" class="px"></canvas>
               <div class="fb-empty" id="resultEmpty">

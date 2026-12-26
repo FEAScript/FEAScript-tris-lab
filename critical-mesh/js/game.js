@@ -271,7 +271,7 @@ const Game = {
       drawDie($("die"), pips);
       Sound.play("land");
       message(
-        `You rolled a <b>${pips}</b>: a cell of power <b>Q = ${showQ(pips * G.qPerPip)}</b>. Carry it onto the Plate and press <kbd>SPACE</kbd>, or click where to mount it` +
+        `You rolled a <b>${pips}</b>: a cell of power <b>Q = ${showQ(pips * G.qPerPip)}</b>. ${TOUCH ? "Tap the Plate where you want to mount it" : "Carry it onto the Plate and press <kbd>SPACE</kbd>, or click where to mount it"}` +
           (pips >= 5 ? `. Big one: find a <span class="cool">cold</span> spot!` : "."),
         "mesh",
       );
@@ -307,7 +307,7 @@ const Game = {
     if (G.carrying != null) return this.mount(x, y);
     const crack = crackAt(x, y);
     if (crack) return this.startWeld(crack);
-    if (G.phase === "idle") message("Press <b>ROLL</b> (<kbd>R</kbd>) to get a thermo-cell first.");
+    if (G.phase === "idle") message("Press <b>ROLL</b> to get a thermo-cell first.");
   },
 
   // Click on the board: walk there and do the right thing
@@ -529,7 +529,7 @@ const Game = {
     if (name === "rod") {
       const crack = crackAt(Engineer.x, Engineer.y);
       if (crack) return this.startWeld(crack);
-      message("Stand inside a crack (or click one) to weld it shut.");
+      message(`Stand inside a crack (or ${TOUCH ? "tap" : "click"} one) to weld it shut.`);
       Sound.play("error");
       return;
     }
@@ -540,7 +540,7 @@ const Game = {
     }
     G.armed = G.armed === name ? null : name;
     Sound.play("click");
-    if (G.armed) message(TOOL_INFO[name].help + " <kbd>Esc</kbd> cancels.");
+    if (G.armed) message(TOOL_INFO[name].help + (TOUCH ? " Tap the tool again to cancel." : " <kbd>Esc</kbd> cancels."));
     updateHUD();
   },
 

@@ -194,7 +194,7 @@ function updateHUD() {
   const nTools = document.querySelectorAll(".tool").length;
   $("toolHelp").innerHTML = G.armed
     ? TOOL_INFO[G.armed].help
-    : `Tools don't use up a turn. Hotkeys <kbd>1</kbd>–<kbd>${Math.max(1, nTools)}</kbd>, <kbd>Esc</kbd> cancels.`;
+    : `Tools don't use up a turn.${TOUCH ? "" : ` Hotkeys <kbd>1</kbd>–<kbd>${Math.max(1, nTools)}</kbd>, <kbd>Esc</kbd> cancels.`}`;
   $("meshBtn").textContent = `${store.settings.mesh ? "HIDE" : "SHOW"} MESH`;
   $("diffChip").textContent = DIFFICULTY[store.settings.difficulty].label;
 }
@@ -479,8 +479,8 @@ function openHelp() {
        by convection (h = ${showH(H_CONV)}, 20 °C), and the <b>sides</b> are insulated. After every change FEAScript solves the steady-state heat
        equation <code>−∇·(k ∇T) = Q</code> on 32 × 16 quadratic elements.</p>
        <h4>A TURN</h4>
-       <p><b>Roll</b> the d6 (<kbd>R</kbd>): it sets the power of your next thermo-cell (Q = pips × ${showQ(DIFFICULTY[store.settings.difficulty].qPerPip)}).
-       Walk onto the plate (<kbd>WASD</kbd>/arrows) and press <kbd>SPACE</kbd> to mount it under your feet, or simply <b>click</b> a spot:
+       <p><b>Roll</b> the d6${TOUCH ? "" : " (<kbd>R</kbd>)"}: it sets the power of your next thermo-cell (Q = pips × ${showQ(DIFFICULTY[store.settings.difficulty].qPerPip)}).
+       ${TOUCH ? "<b>Tap</b> a spot on the plate:" : "Walk onto the plate (<kbd>WASD</kbd>/arrows) and press <kbd>SPACE</kbd> to mount it under your feet, or simply <b>click</b> a spot:"}
        you'll walk there and mount it. Cells are circles of radius ${showLen(SOURCE_R)} m and can't overlap. Pass the critical limit anywhere and it's a <b>meltdown</b>.</p>
        <h4>YOUR SUIT</h4>
        <p>The temperature field is the floor. Standing on metal hotter than half the limit (red or brighter) heats your suit. When the
@@ -495,16 +495,16 @@ function openHelp() {
        <p><b>Copper</b> lays a k = 10 inlay. <b>FEA scan</b> solves a what-if case. <b>Coolant</b> removes the strongest cell.
        <b>Re-roll</b> rolls the die again. <b>Weld</b> closes a crack you stand in (2 s). <b>Side vent</b> (stand by a side wall)
        turns that insulated edge into a convective boundary, so FEAScript re-solves with new boundary conditions. Tools don't use a turn.</p>
-       <h4>KEYS</h4>
+       ${TOUCH ? "" : `<h4>KEYS</h4>
        <p><kbd>WASD</kbd>/arrows walk · <kbd>SPACE</kbd>/<kbd>E</kbd> mount/weld · <kbd>R</kbd> roll · <kbd>B</kbd> bank/deliver ·
-       <kbd>1</kbd>–<kbd>6</kbd> tools · <kbd>Esc</kbd> cancel · <kbd>G</kbd> show the mesh · <kbd>N</kbd> field notes · <kbd>M</kbd> sound</p>
+       <kbd>1</kbd>–<kbd>6</kbd> tools · <kbd>Esc</kbd> cancel · <kbd>G</kbd> show the mesh · <kbd>N</kbd> field notes · <kbd>M</kbd> sound</p>`}
        <h4>MORE PHYSICS</h4>
        <p>Three campaign interludes use other FEAScript models: an <b>Euler-Bernoulli beam</b> (The Gantry), the <b>eikonal front
        propagation</b> model (Cold Pour) and <b>creeping Stokes flow</b> (Pump Room).</p>
        <h4>THE EQUATION AND FIELD NOTES</h4>
        <p>The <b>EQUATION</b> panel shows what FEAScript is solving, with the values of <i>k</i>, <i>T</i> and <i>Q</i> under your
-       cursor (or your boots) and the condition on every edge. Terms light up when you change them. As you play, Tri writes
-       <b>Field Notes</b> about the physics you meet. Press <kbd>N</kbd> to read them (the shift pauses while you do), or click a term.</p>
+       ${TOUCH ? "boots" : "cursor (or your boots)"} and the condition on every edge. Terms light up when you change them. As you play, Tri writes
+       <b>Field Notes</b> about the physics you meet. ${TOUCH ? "Tap <b>FIELD NOTES</b>" : "Press <kbd>N</kbd>"} to read them (the shift pauses while you do), or ${TOUCH ? "tap" : "click"} a term.</p>
      </div>
      <div class="modal-actions"><button class="px-btn" data-act="close">GOT IT</button></div>`,
     { close: closeModal },
@@ -698,7 +698,9 @@ function startStep(i, { skipStory = false } = {}) {
     afterSetup();
     message(
       step.tutorial
-        ? "Press <b>ROLL</b> (<kbd>R</kbd>) for your first thermo-cell. Then walk onto the Plate and press <kbd>SPACE</kbd>, or just click a spot."
+        ? TOUCH
+          ? "Press <b>ROLL</b> for your first thermo-cell. Then tap the Plate where you want it."
+          : "Press <b>ROLL</b> (<kbd>R</kbd>) for your first thermo-cell. Then walk onto the Plate and press <kbd>SPACE</kbd>, or just click a spot."
         : `Shift ${n}: deliver <b>${G.target} MW</b> without passing <b>${G.limit} °C</b>. Press <b>ROLL</b> to begin.`,
     );
   };

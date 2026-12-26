@@ -11,6 +11,9 @@
 // Pixel art drawn from character maps: block icons (as SVG data
 // URIs, so Blockly can show them) and Tri, the mascot robot
 
+// Phones and tablets: the texts say "tap" instead of "click" or "hover"
+const TOUCH = matchMedia("(hover: none) and (pointer: coarse)").matches;
+
 const PIX = {
   ".": null,
   K: "#1d1d1d", // outline

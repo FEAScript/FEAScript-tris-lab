@@ -129,7 +129,7 @@ const NOTES = [
     eq: "{T} ≈ ΣT_{i}N_{i}",
     words:
       "A computer can't find T at infinitely many points. The finite element method cuts the Plate into small pieces called <b>elements</b> (here 32 × 16 quadratic quadrilaterals). Inside each element T is a simple curved shape N<sub>i</sub> built from the values at its <b>nodes</b>, T<sub>i</sub>. Find the 2145 nodal values and you know T everywhere.",
-    game: "Press <kbd>G</kbd> to see the mesh. Every corner and mid-side point is a node.",
+    game: (TOUCH ? "Tap <b>SHOW MESH</b>" : "Press <kbd>G</kbd>") + " to see the mesh. Every corner and mid-side point is a node.",
     code: `model.setGeometry({ rectangle: [40, 20] });
 model.setMeshConfig({ elements: "quadrilaterals", elementOrder: "quadratic", divisions: [32, 16] });`,
     how: "Switch on the mesh view (G).",
@@ -256,7 +256,7 @@ const Codex = {
     }
     const n = NOTE_BY_ID[id];
     el.style.setProperty("--phys", PHYSICS[n.physics].color);
-    el.innerHTML = `<small>NEW FIELD NOTE · ${num}/${NOTES.length}</small><b>${n.title}</b><span>Press <kbd>N</kbd> or click to read</span>`;
+    el.innerHTML = `<small>NEW FIELD NOTE · ${num}/${NOTES.length}</small><b>${n.title}</b><span>${TOUCH ? "Tap to read" : "Press <kbd>N</kbd> or click to read"}</span>`;
     el.dataset.note = id;
     el.classList.remove("show");
     void el.offsetWidth;

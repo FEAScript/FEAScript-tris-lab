@@ -50,10 +50,10 @@ const CAMPAIGN = [
       ["mesh", "GOOD EVENING. I AM MESH, THE PLATE MONITOR. AFTER EVERY CHANGE I SOLVE THE STEADY-STATE HEAT EQUATION ON 2145 FINITE ELEMENT NODES. IT TAKES ME ABOUT FIFTY MILLISECONDS."],
       ["tri", "Hi! I'm Tri, the FEAScript triangle robot. And no, I'm not a tortilla chip, whatever the night crew says. Gale Mentz built me to explain the physics: MESH does the math, I tell you what it means."],
       ["ella", "MESH is fast, and it never lies. And Tri is... well, Tri is Tri. Mention heat and you'll get a lecture."],
-      ["mesh", "THE ROUTINE: ROLL THE DIE FOR A CELL, CARRY IT ONTO THE PLATE, MOUNT IT. WALK WITH WASD OR THE ARROW KEYS, MOUNT WITH SPACE, OR CLICK WHERE YOU WANT IT."],
+      ["mesh", "THE ROUTINE: ROLL THE DIE FOR A CELL, CARRY IT ONTO THE PLATE, MOUNT IT. " + (TOUCH ? "TAP THE PLATE WHERE YOU WANT IT: YOU WALK THERE AND MOUNT IT." : "WALK WITH WASD OR THE ARROW KEYS, MOUNT WITH SPACE, OR CLICK WHERE YOU WANT IT.")],
       ["tri", "The coolant pipe holds the bottom edge at 20 °C. The top edge breathes into the air. The sides are insulated, so no heat escapes there."],
       ["mesh", "IF ANY POINT PASSES THE CRITICAL LIMIT, THE PLATE MELTS AND THE SHIFT IS LOST. REACH THE QUOTA, THEN PRESS DELIVER, OR KEEP ROLLING FOR MORE STARS."],
-      ["tri", "The equation is on the panel to your right: −∇·(k∇T) = Q. Q is the heat your cells pour in, k is how easily the alloy passes it on, and T is the temperature you get. The panel shows all three under your boots. I keep Field Notes on everything you meet: press N to read them."],
+      ["tri", "The equation is on the panel below the Plate: −∇·(k∇T) = Q. Q is the heat your cells pour in, k is how easily the alloy passes it on, and T is the temperature you get. The panel shows all three under your boots. I keep Field Notes on everything you meet: " + (TOUCH ? "tap FIELD NOTES to read them." : "press N to read them.")],
       ["tri", "Isn't it beautiful? One equation for the whole Plate!"],
       ["mesh", "IT IS 2145 EQUATIONS. ONE PER NODE. I COUNTED."],
     ],
@@ -134,7 +134,7 @@ const CAMPAIGN = [
     crates: { every: 3, pool: ["rod", "medkit", "reroll"] },
     story: [
       ["ella", "I raided my father's old locker. Welding rods. He used them to patch the Plate in the first winter after the Collapse."],
-      ["mesh", "WELDING: STAND INSIDE A CRACK AND PRESS SPACE, OR CLICK THE CRACK. HOLD STILL FOR TWO SECONDS. CRACKS TEND TO FORM NEXT TO HOT CELLS: WATCH YOUR SUIT."],
+      ["mesh", "WELDING: " + (TOUCH ? "TAP A CRACK TO WALK THERE AND WELD IT" : "STAND INSIDE A CRACK AND PRESS SPACE, OR CLICK THE CRACK") + ". HOLD STILL FOR TWO SECONDS. CRACKS TEND TO FORM NEXT TO HOT CELLS: WATCH YOUR SUIT."],
       ["mesh", "A WELDED ZONE RETURNS TO FULL CONDUCTIVITY. I WILL RE-SOLVE THE FIELD THE MOMENT THE WELD COOLS."],
       ["mesh", "PERSONAL NOTE: GALE MENTZ WROTE MY FIRST SOLVER. HE ALSO WELDED BADLY. HIS JOINTS ARE STILL IN MY LOGS."],
       ["ella", "...He did. Get to work, both of you."],
@@ -319,11 +319,11 @@ const EVAC_QUOTES = [
 ];
 
 const TOOL_INFO = {
-  copper: { name: "COPPER", sprite: "copper", help: "Click where to lay a copper inlay (k = 10). You'll walk there and lay it. SPACE lays it where you stand." },
-  scan: { name: "FEA SCAN", sprite: "scan", help: "Click a spot: MESH solves a what-if case and reports the peak temperature, without mounting." },
+  copper: { name: "COPPER", sprite: "copper", help: (TOUCH ? "Tap" : "Click") + " where to lay a copper inlay (k = 10). You'll walk there and lay it." + (TOUCH ? "" : " SPACE lays it where you stand.") },
+  scan: { name: "FEA SCAN", sprite: "scan", help: (TOUCH ? "Tap" : "Click") + " a spot: MESH solves a what-if case and reports the peak temperature, without mounting." },
   coolant: { name: "COOLANT", sprite: "coolant", help: "Flash-freeze the strongest cell on the Plate. It is removed." },
   reroll: { name: "RE-ROLL", sprite: "reroll", help: "Roll the die again for the cell you are carrying." },
-  rod: { name: "WELD", sprite: "rod", help: "Stand inside a crack and press SPACE (or click the crack) to weld it shut. Takes 2 s; moving cancels." },
+  rod: { name: "WELD", sprite: "rod", help: (TOUCH ? "Tap a crack" : "Stand inside a crack and press SPACE (or click the crack)") + " to weld it shut. Takes 2 s; moving cancels." },
   vent: { name: "SIDE VENT", sprite: "vent", help: "Stand next to the left or right wall and use it: that insulated edge becomes a convective edge (h = 0.3) for the rest of the shift." },
 };
 const TOOL_ORDER = ["copper", "scan", "coolant", "reroll", "rod", "vent"];

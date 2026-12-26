@@ -491,7 +491,7 @@ const BLOCK_INFO = {
     term: "T",
     title: "The picture",
     words:
-      "Paints the answer: every color is a temperature (or a speed). Hover over the picture to read it. Tick the box to see the mesh: the pieces your shape was cut into.",
+      "Paints the answer: every color is a temperature (or a speed). " + (TOUCH ? "Tap" : "Hover over") + " the picture to read it. Tick the box to see the mesh: the pieces your shape was cut into.",
   },
   fem_probe: {
     term: "T",
